@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none">
+    <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6f5628" stop-opacity="0.2" />
+            <stop offset="0.35" stop-color="#e9cf95" />
+            <stop offset="0.65" stop-color="#b8975a" />
+            <stop offset="1" stop-color="#6f5628" stop-opacity="0.2" />
+        </linearGradient>
+        <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="4" />
+        </filter>
+        <g id="lines" stroke="url(#gold)" vector-effect="non-scaling-stroke">
+            <path d="M-40 60C180 10 360 210 620 120S900 -20 1040 70" vector-effect="non-scaling-stroke" />
+            <path d="M-40 210C220 300 420 40 700 150S920 330 1040 230" vector-effect="non-scaling-stroke" />
+            <path d="M120 -40C60 140 260 260 180 420S-20 560 -40 600" vector-effect="non-scaling-stroke" />
+            <path d="M-40 780C200 690 430 930 680 820S930 640 1040 700" vector-effect="non-scaling-stroke" />
+            <path d="M-40 930C260 860 520 990 760 880S960 760 1040 820" vector-effect="non-scaling-stroke" />
+            <path d="M1040 520C880 600 960 760 820 860S700 1000 720 1040" vector-effect="non-scaling-stroke" />
+        </g>
+    </defs>
+    <use href="#lines" stroke-width="3" opacity="0.35" filter="url(#glow)" />
+    <use href="#lines" stroke-width="1" opacity="0.85" />
+</svg>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>Zertifikat erhalten – Face Theory</title>
+        <meta name="description" content="Erhalten Sie Ihr Face Theory Zertifikat für den ersten Besuch als PDF – zum Ausdrucken oder digital Verschenken." />
+        <meta name="robots" content="noindex, follow" />
+        <meta name="theme-color" content="#1d1c1a" />
+        <link rel="canonical" href="https://facetheory.studio/get-certificate" />
+        <link rel="alternate" hreflang="de" href="https://facetheory.studio/get-certificate" />
+        <link rel="alternate" hreflang="en" href="https://facetheory.studio/en/get-certificate" />
+
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" href="/images/favicon-48.png" />
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Face Theory" />
+        <meta property="og:title" content="Zertifikat erhalten – Face Theory" />
+        <meta property="og:description" content="Ihr Zertifikat für den ersten Besuch im Face Theory Boutique-Kosmetikstudio als PDF." />
+        <meta property="og:url" content="https://facetheory.studio/get-certificate" />
+        <meta property="og:image" content="https://facetheory.studio/images/og-gifts.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Zertifikate für die erste Beratung und die erste Behandlung" />
+        <meta property="og:locale" content="de_DE" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <link rel="preload" href="/fonts/giveny.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="/css/site.css" />
+        <script>
+            // Hide the picker before first paint when the gifts page already chose the certificate.
+            if (/[?&]c=(beratung|behandlung)(&|$)/.test(location.search)) document.documentElement.dataset.preset = "";
+        </script>
+        <script src="/js/consent.js" defer></script>
+        <script src="/js/certificate.js" defer></script>
+    </head>
+
+    <body>
+        <div class="page">
+            <header class="topbar">
+                <a href="/gifts">← Geschenke</a>
+                <nav class="lang" aria-label="Sprache">
+                    <a href="/get-certificate" hreflang="de" lang="de" aria-current="true">DE</a>
+                    <a href="/en/get-certificate" hreflang="en" lang="en">EN</a>
+                </nav>
+            </header>
+
+            <main>
+                <section class="page-title">
+                    <a href="/"><img class="logo" src="/images/logo.svg" width="870" height="155" alt="Face Theory Boutique-Kosmetikstudio" /></a>
+                    <h1>Zertifikat erhalten</h1>
+                    <p class="label chosen" id="chosen" hidden></p>
+                    <p>Geben Sie die Belegnummer Ihrer SumUp-Zahlung ein. Das Zertifikat wird direkt in Ihrem Browser als PDF erstellt.</p>
+                </section>
+
+                <form class="form" id="certificate-form" novalidate>
+                    <section class="note" aria-labelledby="print-heading">
+                        <h2 id="print-heading">Ausdrucken oder digital nutzen</h2>
+                        <p>Drucken Sie es zu Hause, in einer Drogerie (dm, Rossmann, Müller), in ausgewählten Post- oder Mail-Boxes-Etc.-Filialen oder im Copyshop aus. Oder nutzen Sie es einfach digital, ein Ausdruck ist nicht nötig.</p>
+                    </section>
+
+                    <fieldset id="cert-picker">
+                        <legend>Zertifikat</legend>
+                        <label class="choice"><input type="radio" name="cert" value="beratung" checked /><span>Erste Beratung</span><span>50 €</span></label>
+                        <label class="choice"><input type="radio" name="cert" value="behandlung" /><span>Erste Behandlung</span><span>90 €</span></label>
+                    </fieldset>
+
+                    <div>
+                        <label class="field-label" for="receipt">Belegnummer</label>
+                        <input type="text" id="receipt" name="receipt" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" required />
+                        <p class="hint">Sie finden sie im Zahlungsbeleg von SumUp (Bestätigungsseite oder E-Mail). Das Studio prüft sie beim Einlösen.</p>
+                    </div>
+
+                    <button class="button button--gold" type="submit">Zertifikat herunterladen (PDF)</button>
+                    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+                    <div id="result" hidden>
+                        <a class="button button--small" id="open-pdf" href="#" target="_blank" rel="noopener">PDF öffnen</a>
+                    </div>
+                </form>
+            </main>
+
+            <footer class="footer">
+                <nav aria-label="Rechtliches">
+                    <a href="/impressum">Impressum</a>
+                    <a href="/privacy">Datenschutzerklärung</a>
+                    <a href="/terms">AGB</a>
+                    <button type="button" data-consent-open>Cookie-Einstellungen</button>
+                </nav>
+                <p>© Face Theory Boutique-Kosmetikstudio. Alle Rechte vorbehalten.</p>
+            </footer>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,1143 @@
+/* Face Theory – brand styles (mobile-first). Brandbook: black #000, champagne #CBC2AD, gold gradient used sparingly. */
+
+@font-face {
+    font-family: "Giveny";
+    src: url("../fonts/giveny.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../fonts/montserrat-latin-wght.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Brand label font. TODO: add url("../fonts/marisa.woff2") once the licensed file is in the repo; until then Montserrat is used. */
+@font-face {
+    font-family: "Marisa";
+    src: local("Marisa");
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #0a0a09;
+    --bg-gradient: radial-gradient(120% 70% at 50% 0%, #1d1c1a 0%, #111110 45%, #070707 100%);
+    --surface: #0d0c0a;
+    --surface-2: #15130f;
+    --champagne: #cbc2ad;
+    --text: #e4dfd3;
+    --muted: #a39b8a;
+    --line: rgba(203, 194, 173, 0.2);
+    --line-strong: rgba(203, 194, 173, 0.45);
+    --gold: linear-gradient(135deg, #f2dcae 0%, #c8a96d 48%, #8e7140 100%);
+    --font-display: "Giveny", "Times New Roman", serif;
+    --font-label: "Marisa", "Montserrat", system-ui, sans-serif;
+    --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 14px;
+    --gutter: 20px;
+    --column: 34rem;
+    --wide: 64rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed layers so the gradient and lines stay put on iOS, where background-attachment: fixed is ignored. */
+body::before,
+body.home::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: var(--bg-gradient);
+}
+
+body.home::after {
+    background: url("../images/bg-lines.svg") center / 100% 100% no-repeat;
+    opacity: 0.55;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--champagne);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--champagne);
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: 2.6rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Layout */
+
+.page {
+    width: 100%;
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter) 5rem; /* room for the consent pill */
+}
+
+.page--wide {
+    max-width: calc(var(--wide) + 2 * var(--gutter));
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    font-family: var(--font-label);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.topbar a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.75rem 0;
+}
+
+.topbar a:hover,
+.topbar a[aria-current="true"] {
+    color: var(--champagne);
+}
+
+.lang {
+    display: flex;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+.section {
+    margin-top: 3.5rem;
+}
+
+.section > h2 + * {
+    margin-top: 1.25rem;
+}
+
+.divider {
+    width: 9rem;
+    height: 1px;
+    margin: 0 auto;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+.label {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--champagne);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.center {
+    text-align: center;
+}
+
+/* Hero */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 0.5rem;
+}
+
+.avatar {
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(200, 169, 109, 0.12);
+}
+
+.hero .label {
+    margin: 0.5rem 0 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+}
+
+.hero p {
+    max-width: 26rem;
+    color: var(--text);
+}
+
+.page-title {
+    text-align: center;
+    padding: 1rem 0 0.5rem;
+}
+
+.page-title .logo {
+    width: min(15rem, 70%);
+    margin: 0 auto 1.75rem;
+}
+
+.page-title p {
+    max-width: 30rem;
+    margin: 1rem auto 0;
+    color: var(--muted);
+}
+
+.page-title .chosen {
+    color: var(--champagne);
+}
+
+[data-preset] #cert-picker {
+    display: none;
+}
+
+.form .note {
+    margin-top: 0;
+}
+
+/* Buttons */
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--champagne);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+    border-color: var(--champagne);
+    background: rgba(203, 194, 173, 0.07);
+    color: var(--text);
+}
+
+.button--gold {
+    border-color: transparent;
+    background: var(--gold) border-box;
+    color: #0b0906;
+    font-weight: 600;
+}
+
+.button--gold:hover {
+    border-color: transparent;
+    background: var(--gold) border-box;
+    color: #000;
+    filter: brightness(1.06);
+}
+
+/* Secondary emphasis: gold hairline border, faint gold tint. */
+.button--accent {
+    border: 1px solid transparent;
+    background: linear-gradient(rgba(200, 169, 109, 0.1), rgba(200, 169, 109, 0.1)) padding-box, linear-gradient(#0d0c0a, #0d0c0a) padding-box, var(--gold) border-box;
+    color: #ecd9ae;
+    font-weight: 600;
+}
+
+.button--accent:hover {
+    border-color: transparent;
+    background: linear-gradient(rgba(200, 169, 109, 0.18), rgba(200, 169, 109, 0.18)) padding-box, linear-gradient(#0d0c0a, #0d0c0a) padding-box, var(--gold) border-box;
+    color: #f5e6c4;
+}
+
+.button--small {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+}
+
+.icon {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.hint {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Contact */
+
+.contact {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.contact p {
+    margin: 0.25rem 0;
+}
+
+.contact strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Gallery: horizontal scroll on phones, grid on larger screens */
+
+.gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 68%;
+    gap: 0.75rem;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    scroll-snap-align: start;
+}
+
+/* About */
+
+.about {
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.about strong {
+    color: var(--champagne);
+    font-weight: 500;
+}
+
+.services {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.section[id] {
+    scroll-margin-top: 1rem;
+}
+
+.services-group h4 {
+    margin: 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--champagne);
+    color: var(--champagne);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.services-groups {
+    display: grid;
+    gap: 3rem 2rem;
+}
+
+.services ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.services li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.services li:first-child {
+    border-top: 1px solid var(--line);
+}
+
+/* The group heading's own rule replaces the first item's top border, so the heading reads as a header, not as another row. */
+.services-group li:first-child {
+    border-top: 0;
+}
+
+.services-note + ul li:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.service-alt {
+    color: var(--muted);
+}
+
+.service-alt::before {
+    content: "· ";
+}
+
+.service-desc {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.services-group li[hidden],
+.services-group[hidden] {
+    display: none;
+}
+
+.services-note {
+    margin: 0.75rem 0;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.services-unsure {
+    margin: 1.5rem 0 0;
+    text-align: center;
+}
+
+.services-empty {
+    margin: 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Gifts */
+
+.cards {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.cards--single {
+    max-width: var(--column);
+    margin-inline: auto;
+}
+
+.section > .hint {
+    margin-top: 1.25rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.card > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+}
+
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.price {
+    flex: none;
+    color: var(--champagne);
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.925rem;
+}
+
+.card ul,
+.card ol {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.card li + li {
+    margin-top: 0.2rem;
+}
+
+.card li::marker {
+    color: var(--champagne);
+}
+
+.card-actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.card-actions .stack {
+    gap: 0.6rem;
+}
+
+.card-actions .hint {
+    margin-top: 1rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--champagne);
+}
+
+.section-intro {
+    max-width: 34rem;
+    margin: 0.75rem auto 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.925rem;
+}
+
+.box-card {
+    background: radial-gradient(120% 80% at 100% 0%, rgba(200, 169, 109, 0.1), transparent 60%), var(--surface);
+}
+
+.box-card h3 {
+    font-size: 1.5rem;
+}
+
+/* Skincare routine page */
+
+.routine-body .section-intro {
+    margin-bottom: 1.25rem;
+}
+
+.routine-body ol,
+.routine-body ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.routine-body li + li {
+    margin-top: 0.35rem;
+}
+
+.steps .when {
+    display: inline-block;
+    min-width: 2.1em;
+    color: #d2b37a;
+}
+
+/* The massage-lines picture has its own column beside the massage note; the steps above run full width. */
+.routine-steps {
+    display: grid;
+    grid-template-columns: 1fr 6.5rem;
+    gap: 1rem 0.75rem;
+    align-items: start;
+}
+
+.routine-steps .steps {
+    grid-column: 1 / -1;
+}
+
+.routine-steps .massage-note {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+}
+
+.massage-lines {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    text-align: center;
+}
+
+.massage-lines figcaption {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.massage-lines svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.massage-lines .face {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Each arrow carries its own gradient (in the SVG): faint at the start, brightest at the arrowhead. */
+.massage-lines .lines {
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.massage-lines marker path {
+    fill: none;
+    stroke: #f2dcae;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.routine-cta {
+    margin-top: 1rem;
+}
+
+.box-reserve {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.95rem;
+}
+
+.box-reserve h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.box-reserve p {
+    margin: 0.5rem 0;
+}
+
+.box-reserve ol {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.box-reserve li + li {
+    margin-top: 0.4rem;
+}
+
+/* Product-by-box comparison under the box cards */
+
+.box-compare {
+    margin-top: 1rem;
+    padding: 1rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.box-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.box-table caption {
+    margin-bottom: 0.5rem;
+    padding: 0 0.2rem;
+    color: var(--champagne);
+    font-weight: 500;
+    text-align: left;
+}
+
+.box-table .box-legend {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.85em;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.box-table th,
+.box-table td {
+    padding: 0.6rem 0.2rem;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.box-table thead th {
+    color: var(--champagne);
+    font-weight: 500;
+}
+
+.box-table tbody th span {
+    display: block;
+    hyphens: manual; /* only product names break with hyphens; descriptions wrap at spaces */
+    color: var(--muted);
+    font-size: 0.85em;
+    font-weight: 400;
+}
+
+.box-table tbody th {
+    text-align: left;
+    font-weight: 500;
+    hyphens: auto;
+}
+
+.box-table thead th:first-child {
+    text-align: left;
+}
+
+.box-table td {
+    color: var(--muted);
+}
+
+.box-table td.yes {
+    color: #d2b37a;
+}
+
+.box-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+@media (min-width: 640px) {
+    .box-compare {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .box-table td,
+    .box-table thead th + th {
+        width: 5.5rem;
+    }
+
+    .routine-steps {
+        grid-template-columns: 1fr 8rem;
+        gap: 1.25rem 1.5rem;
+    }
+}
+
+
+/* Forms */
+
+.form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+legend,
+.form label.field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--champagne);
+    font-weight: 500;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.choice + .choice {
+    margin-top: 0.5rem;
+}
+
+.choice:has(input:checked) {
+    border-color: var(--champagne);
+}
+
+.choice input {
+    accent-color: #c8a96d;
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.choice span:last-child {
+    margin-left: auto;
+    color: var(--muted);
+}
+
+input[type="text"],
+input[type="search"] {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus {
+    border-color: var(--champagne);
+    outline: none;
+}
+
+.status {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--champagne);
+    text-align: center;
+}
+
+.note {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.9rem;
+}
+
+.note h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.3rem;
+    text-align: left;
+}
+
+.note p:last-child {
+    margin-bottom: 0;
+}
+
+/* Legal pages */
+
+.legal {
+    font-size: 0.925rem;
+}
+
+.legal h1 {
+    margin: 1rem 0 1.5rem;
+    font-size: 2.1rem;
+}
+
+.legal h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.35rem;
+    text-align: left;
+}
+
+.legal h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.legal ul {
+    padding-left: 1.2rem;
+}
+
+/* Masked contact, revealed by press-and-hold (js/contact.js). The visible text lives in CSS so the markup has no label a scraper could match. */
+.contact-reveal {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    margin: 0.3em 0 0.3em 0.3em;
+    padding: 0 0.5em;
+    border: 1px dashed var(--line-strong);
+    border-radius: 0.5em;
+    background: linear-gradient(rgba(200, 169, 109, 0.35), rgba(200, 169, 109, 0.35)) no-repeat left / 0% 100%;
+    color: var(--champagne);
+    font: inherit;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+/* The revealed link keeps the same vertical room, so the lines don't jump. */
+.contact-value {
+    display: inline-block;
+    margin: 0.3em 0;
+}
+
+.contact-reveal::before {
+    content: "••••••••";
+    letter-spacing: 0.1em;
+}
+
+.contact-reveal::after {
+    content: "gedrückt halten";
+    color: var(--muted);
+    font-size: 0.8em;
+}
+
+.contact-reveal.is-holding {
+    background-size: 100% 100%;
+    transition: background-size 0.8s linear;
+}
+
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--champagne);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer a,
+.footer button {
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.footer a:hover,
+.footer button:hover {
+    color: var(--champagne);
+}
+
+/* Consent banner: small, non-blocking */
+
+.consent {
+    position: fixed;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem 0.5rem;
+    max-width: 23rem;
+    padding: 0.45rem 0.45rem 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 1.4rem;
+    background: rgba(13, 12, 10, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+/* The sentence never breaks; on very narrow screens the buttons move to a second row instead. */
+.consent p {
+    flex: 1 0 auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.consent-actions {
+    display: flex;
+    flex: none;
+    gap: 0.35rem;
+}
+
+.consent button {
+    min-height: 2rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--champagne);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.consent button:hover {
+    border-color: var(--champagne);
+}
+
+/* Larger screens */
+
+@media (min-width: 640px) {
+    h1 {
+        font-size: 3.2rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .hero .label {
+        font-size: 1.3rem;
+    }
+
+    .gallery {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .cards--2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards--3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .consent {
+        left: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .button {
+        transition: none;
+    }
+}

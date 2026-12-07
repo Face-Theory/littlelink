@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://facetheory.studio/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <xhtml:link rel="alternate" hreflang="de" href="https://facetheory.studio/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://facetheory.studio/en/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://facetheory.studio/" />
+    </url>
+    <url>
+        <loc>https://facetheory.studio/en/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <xhtml:link rel="alternate" hreflang="de" href="https://facetheory.studio/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://facetheory.studio/en/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://facetheory.studio/" />
+    </url>
+    <url>
+        <loc>https://facetheory.studio/services</loc>
+        <lastmod>2026-12-06</lastmod>
+        <xhtml:link rel="alternate" hreflang="de" href="https://facetheory.studio/services" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://facetheory.studio/en/services" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://facetheory.studio/services" />
+    </url>
+    <url>
+        <loc>https://facetheory.studio/en/services</loc>
+        <lastmod>2026-12-06</lastmod>
+        <xhtml:link rel="alternate" hreflang="de" href="https://facetheory.studio/services" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://facetheory.studio/en/services" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://facetheory.studio/services" />
+    </url>
+    <url>
+        <loc>https://facetheory.studio/gifts</loc>
+        <lastmod>2026-12-04</lastmod>
+        <xhtml:link rel="alternate" hreflang="de" href="https://facetheory.studio/gifts" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://facetheory.studio/en/gifts" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://facetheory.studio/gifts" />
+    </url>
+    <url>
+        <loc>https://facetheory.studio/en/gifts</loc>
+        <lastmod>2026-12-04</lastmod>
+        <xhtml:link rel="alternate" hreflang="de" href="https://facetheory.studio/gifts" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://facetheory.studio/en/gifts" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://facetheory.studio/gifts" />
+    </url>
+    <url>
+        <loc>https://facetheory.studio/impressum</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+        <loc>https://facetheory.studio/privacy</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+        <loc>https://facetheory.studio/terms</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+</urlset>
