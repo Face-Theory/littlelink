@@ -678,33 +678,10 @@ p {
     font-size: 0.75rem;
 }
 
-.massage-lines svg {
+.massage-lines img {
     display: block;
     width: 100%;
     height: auto;
-}
-
-.massage-lines .face {
-    fill: none;
-    stroke: var(--muted);
-    stroke-width: 1.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* Each arrow carries its own gradient (in the SVG): faint at the start, brightest at the arrowhead. */
-.massage-lines .lines {
-    fill: none;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-}
-
-.massage-lines marker path {
-    fill: none;
-    stroke: #f2dcae;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 .routine-cta {
